@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farewell Gift</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Poppins,sans-serif;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:linear-gradient(-45deg,#4facfe,#00f2fe,#6a11cb,#2575fc);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Gift Cover */
+
+#cover,#giftCard{
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:5;
+}
+
+#giftCard{
+display:none;
+}
+
+.giftBox{
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(12px);
+padding:35px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 15px 35px rgba(0,0,0,.35);
+color:white;
+max-width:420px;
+}
+
+.gift{
+font-size:100px;
+animation:bounce 1.8s infinite;
+}
+
+@keyframes bounce{
+50%{
+transform:translateY(-15px);
+}
+}
+
+button{
+padding:14px 24px;
+margin:10px;
+border:none;
+border-radius:40px;
+background:#25D366;
+color:white;
+font-weight:bold;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* Blessing Card */
+
+.card{
+position:relative;
+z-index:10;
+width:min(90vw,430px);
+padding:30px;
+border-radius:25px;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(12px);
+color:white;
+text-align:center;
+box-shadow:0 20px 45px rgba(0,0,0,.35);
+}
+
+h1{
+font-family:"Great Vibes";
+font-size:60px;
+margin-bottom:10px;
+}
+
+.scripture{
+margin:20px 0;
+padding:18px;
+background:rgba(255,255,255,.12);
+border-radius:18px;
+line-height:1.8;
+}
+
+/* Decorations */
+
+.star,.flower,.dove{
+position:absolute;
+pointer-events:none;
+}
+
+.star{
+color:white;
+animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+50%{
+opacity:.2;
+transform:scale(.5);
+}
+}
+
+.flower{
+font-size:22px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+from{
+transform:translateY(-10vh);
+}
+to{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+.dove{
+font-size:28px;
+animation:fly 18s linear infinite;
+}
+
+@keyframes fly{
+from{
+left:-10%;
+}
+to{
+left:110%;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Gift Cover -->
+
+<div id="cover">
+
+<div class="giftBox">
+
+<div class="gift">🎁</div>
+
+<h2>You've Received a Farewell Gift</h2>
+
+<p style="margin:20px 0;">
+Click below to reveal your blessing.
+</p>
+
+<button onclick="openGift()">
+🎁 Open Your Gift
+</button>
+
+</div>
+
+</div>
+
+<!-- Blessing Card -->
+
+<div id="giftCard">
+
+<div id="card" class="card">
+
+<h1>Goodbye Samantha </h1>
+
+<p>May God bless your journey.</p>
+
+<div class="scripture">
+
+"The Lord bless you and keep you;<br>
+The Lord make His face shine upon you and be gracious to you;<br>
+The Lord turn His face toward you and give you peace."
+
+<br><br>
+
+<b>Numbers 6:24–26</b>
+
+</div>
+
+<p>
+Thank you for the memories.<br>
+May His peace, grace and favor go with you always.
+</p>
+
+<button onclick="downloadCard()">
+📥 Download Card
+</button>
+
+<button onclick="toggleMusic()">
+🎵 Music
+</button>
+
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="music.mp4" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Decorations
+
+for(let i=0;i<60;i++){
+let s=document.createElement("div");
+s.className="star";
+s.innerHTML="✦";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+s.style.animationDelay=Math.random()*2+"s";
+document.body.appendChild(s);
+}
+
+for(let i=0;i<25;i++){
+let f=document.createElement("div");
+f.className="flower";
+f.innerHTML="🌸";
+f.style.left=Math.random()*100+"vw";
+f.style.animationDuration=(6+Math.random()*6)+"s";
+f.style.animationDelay=Math.random()*6+"s";
+document.body.appendChild(f);
+}
+
+for(let i=0;i<4;i++){
+let d=document.createElement("div");
+d.className="dove";
+d.innerHTML="🕊️";
+d.style.top=(10+i*18)+"vh";
+d.style.animationDelay=(i*4)+"s";
+document.body.appendChild(d);
+}
+
+// Open Gift
+
+function openGift(){
+
+document.getElementById("cover").style.display="none";
+
+document.getElementById("giftCard").style.display="flex";
+
+document.getElementById("music").play().catch(()=>{});
+
+confetti({
+particleCount:250,
+spread:180,
+origin:{y:.6}
+});
+
+setInterval(()=>{
+confetti({
+particleCount:20,
+spread:80,
+origin:{
+x:Math.random(),
+y:Math.random()*0.5
+}
+});
+},2500);
+
+}
+
+// Download
+
+function downloadCard(){
+
+html2canvas(document.getElementById("card"),{
+scale:3
+}).then(canvas=>{
+
+let a=document.createElement("a");
+
+a.download="FarewellBlessing.png";
+
+a.href=canvas.toDataURL();
+
+a.click();
+
+confetti({
+particleCount:300,
+spread:180
+});
+
+});
+
+}
+
+// Music
+
+function toggleMusic(){
+
+let m=document.getElementById("music");
+
+if(m.paused){
+m.play();
+}else{
+m.pause();
+}
+
+}
+
+</script>
+
+</body>
+</html>
